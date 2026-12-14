@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متأخر بس مرتاح | منصة المذاكرة والاختبارات الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #ccfbf1;
+      --accent: #f59e0b;
+      --accent-soft: #fef3c7;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.7; }
+
+    header {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 4px 18px rgba(15, 118, 110, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(255,255,255,0.16);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; font-weight: 900; border: 1px solid rgba(255,255,255,0.28);
+    }
+    .brand h1 { margin: 0; font-size: 1.45rem; font-weight: 900; }
+    .brand p { margin: 0; font-size: 0.85rem; color: #ccfbf1; }
+
+    .api-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .api-bar input {
+      padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12); color: #fff; min-width: 220px; font-size: 0.85rem;
+    }
+    .api-bar input::placeholder { color: #cbd5e1; }
+    .btn {
+      border: none; border-radius: 12px; padding: 10px 18px; font-weight: 700;
+      cursor: pointer; transition: 0.2s ease; font-size: 0.92rem;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #1e293b; }
+    .btn-accent:hover { filter: brightness(0.95); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+    .container { max-width: 1200px; margin: 24px auto; padding: 0 16px 60px; }
+
+    .card {
+      background: var(--surface); border-radius: var(--radius); padding: 22px;
+      box-shadow: var(--shadow); border: 1px solid var(--border); margin-bottom: 20px;
+    }
+    .card-title {
+      margin: 0 0 14px; font-size: 1.15rem; font-weight: 800; color: var(--primary-dark);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--text); }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: #f8fafc; font-size: 0.95rem; color: var(--text); outline: none;
+    }
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+    }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-bottom: 22px;
+    }
+    .tab-btn {
+      background: var(--surface); border: 2px solid var(--border); border-radius: 16px;
+      padding: 16px; text-align: right; cursor: pointer; transition: 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+    .tab-btn:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .tab-btn.active {
+      border-color: var(--primary); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.12);
+    }
+    .tab-btn .t-title { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); display: block; }
+    .tab-btn .t-desc { font-size: 0.82rem; color: var(--muted); display: block; margin-top: 4px; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .badge {
+      display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800;
+    }
+    .badge-high { background: #dcfce7; color: #166534; }
+    .badge-med { background: #fef3c7; color: #92400e; }
+    .badge-info { background: #e0f2fe; color: #075985; }
+
+    .memo-section {
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      margin-bottom: 18px; background: #fcfcfd;
+    }
+    .memo-section h3 {
+      margin: 0 0 12px; color: var(--primary-dark); border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 8px; font-size: 1.08rem;
+    }
+    .q-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .q-text { font-weight: 700; font-size: 1rem; margin: 0; }
+    .q-answer {
+      margin-top: 10px; padding: 10px 14px; background: #f0fdfa;
+      border-right: 4px solid var(--primary); border-radius: 8px; font-size: 0.93rem;
+    }
+    .hidden-ans .q-answer { display: none; }
+
+    /* Quick Quiz */
+    .timer-pill {
+      background: #fee2e2; color: #991b1b; padding: 6px 14px; border-radius: 999px;
+      font-weight: 800; font-size: 0.95rem;
+    }
+    .opt-label {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      border: 1px solid var(--border); border-radius: 10px; margin-top: 8px;
+      cursor: pointer; transition: 0.15s; background: #fff;
+    }
+    .opt-label:hover { background: #f8fafc; border-color: var(--primary); }
+    .opt-correct { background: #dcfce7 !important; border-color: #16a34a !important; }
+    .opt-wrong { background: #fee2e2 !important; border-color: #dc2626 !important; }
+
+    /* Final Exam Pages (5-7 Pages Layout) */
+    .final-sheet-page {
+      background: #fff; border: 2px solid #1e293b; border-radius: 8px;
+      padding: 28px 32px; margin-bottom: 26px; box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      page-break-after: always;
+    }
+    .exam-official-header {
+      border: 2px solid #1e293b; padding: 14px; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 10px; align-items: center;
+      text-align: center; background: #f8fafc;
+    }
+    .page-footer-num {
+      text-align: center; font-weight: 700; color: var(--muted);
+      border-top: 1px dashed var(--border); padding-top: 10px; margin-top: 20px; font-size: 0.85rem;
+    }
+
+    .loader {
+      display: none; text-align: center; padding: 28px;
+      background: #f0fdfa; border: 1px dashed var(--primary); border-radius: 14px; margin: 16px 0;
+    }
+    .spinner {
+      width: 36px; height: 36px; border: 4px solid #ccfbf1; border-top-color: var(--primary);
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media print {
+      header, .no-print, .tabs { display: none !important; }
+      body { background: #fff; }
+      .container { max-width: 100%; margin: 0; padding: 0; }
+      .card { box-shadow: none; border: none; padding: 0; }
+      .final-sheet-page { box-shadow: none; margin: 0 0 12px; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-logo">م</div>
+      <div>
+        <h1>متأخر بس مرتاح</h1>
+        <p>منصة المذاكرة الذكية لطلاب الثانوي في الكويت (عاشر • حادي عشر • ثاني عشر)</p>
+      </div>
+    </div>
+    <div class="api-bar">
+      <input type="password" id="apiKeyInput" placeholder="أدخل مفتاح Gemini API (اختياري للتوليد الذكي)" />
+      <button class="btn btn-light" onclick="saveApiKey()">حفظ المفتاح</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- اختيار الصف والتخصص والمادة -->
+  <div class="card no-print">
+    <div class="card-title">
+      <span>1. حدد الصف والتخصص والمادة الدراسية</span>
+      <span class="badge badge-info" id="trackSummary">الصف العاشر - عام</span>
+    </div>
+    <div class="grid-3">
+      <div>
+        <label for="gradeSelect">الصف والتخصص:</label>
+        <select id="gradeSelect" onchange="updateSubjects()">
+          <option value="10">الصف العاشر</option>
+          <option value="11s">الصف الحادي عشر - علمي</option>
+          <option value="11a">الصف الحادي عشر - أدبي</option>
+          <option value="12s" selected>الصف الثاني عشر - علمي</option>
+          <option value="12a">الصف الثاني عشر - أدبي</option>
+        </select>
+      </div>
+      <div>
+        <label for="subjectSelect">المادة الدراسية:</label>
+        <select id="subjectSelect"></select>
+      </div>
+      <div>
+        <label for="topicInput">الدرس أو الوحدة (اختياري):</label>
+        <input type="text" id="topicInput" placeholder="مثال: الفصل الثاني كامل أو درس معين..." />
+      </div>
+    </div>
+  </div>
+
+  <!-- القوائم الأربعة الرئيسية -->
+  <div class="tabs no-print">
+    <button class="tab-btn active" onclick="switchTab('memo', this)">
+      <span class="t-title">📘 صنع مذكرة ذكية</span>
+      <span class="t-desc">أسئلة متوازنة ومنظمة + نسبة احتمالية ورودها في الفاينل</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('mock', this)">
+      <span class="t-title">📝 صنع اختبار (نظام الفاينل)</span>
+      <span class="t-desc">محاكاة لاختبار نهاية الفترة مع تحديد مستوى الصعوبة</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('quick', this)">
+      <span class="t-title">⚡ اختبار على السريع</span>
+      <span class="t-desc">8 إلى 24 سؤال (اختياري أو اكتب الإجابة) + مؤقت زمني</span>
+    </button>
+    <button class="tab-btn" onclick="switchTab('final', this)">
+      <span class="t-title">📄 توليد اختبار فاينل (5-7 صفحات)</span>
+      <span class="t-desc">نموذج رسمي متكامل + خيار نسخة محلولة أو غير محلولة</span>
+    </button>
+  </div>
+
+  <div class="loader" id="loaderBox">
+    <div class="spinner"></div>
+    <strong>جاري تجهيز الأسئلة وتنسيقها بعناية حتى تذاكر وأنت مرتاح...</strong>
+  </div>
+
+  <!-- 1. قسم صنع مذكرة -->
+  <div id="panel-memo" class="panel active">
+    <div class="card no-print">
+      <div class="card-title">إعدادات المذكرة المركزة</div>
+      <div class="grid-3">
+        <div>
+          <label for="memoDifficulty">مستوى صعوبة المذكرة:</label>
+          <select id="memoDifficulty">
+            <option value="سهل (أساسيات ومضمون)">سهل (تأسيس وأسئلة مضمونة)</option>
+            <option value="متوسط (مستوى الاختبار المعتاد)" selected>متوسط (مستوى اختبار الفاينل المعتاد)</option>
+            <option value="صعب (أسئلة قدرات عليا وتميز)">صعب (قدرات عليا وتريكات الاختبار)</option>
+            <option value="شامل متدرج (من السهل للصعب)">شامل متدرج (من السهل إلى الصعب)</option>
+          </select>
+        </div>
+        <div>
+          <label for="memoCount">حجم المذكرة:</label>
+          <select id="memoCount">
+            <option value="مختصرة (12 سؤالاً مركزاً)">مختصرة للزنقات (12 سؤالاً مركزاً)</option>
+            <option value="متوازنة (18 سؤالاً متنوعاً)" selected>متوازنة شاملة (18 سؤالاً متنوعاً)</option>
+            <option value="مكثفة (24 سؤالاً شاملاً)">مكثفة ليلة الاختبار (24 سؤالاً)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="generateMemo()">توليد المذكرة الآن</button>
+        </div>
+      </div>
+    </div>
+    <div id="memoOutput"></div>
+  </div>
+
+  <!-- 2. قسم صنع اختبار مثل الفاينل -->
+  <div id="panel-mock" class="panel">
+    <div class="card no-print">
+      <div class="card-title">إعدادات الاختبار التدريبي (نظام الفاينل)</div>
+      <div class="grid-3">
+        <div>
+          <label for="mockDifficulty">مستوى صعوبة الاختبار:</label>
+          <select id="mockDifficulty">
+            <option value="سهل">سهل</option>
+            <option value="متوسط (مطابق لمواصفات التوجيه)" selected>متوسط (مطابق لمواصفات التوجيه)</option>
+            <option value="صعب (أسئلة تمييز)">صعب (أسئلة تمييز وتحدي)</option>
+          </select>
+        </div>
+        <div>
+          <label for="mockLength">عدد الأسئلة:</label>
+          <select id="mockLength">
+            <option value="10">نموذج قصير (10 أسئلة)</option>
+            <option value="15" selected>نموذج قياسي (15 سؤالاً)</option>
+            <option value="20">نموذج مطول (20 سؤالاً)</option>
+          </select>
+        </div>
+        <div style="display:flex; align-items:flex-end;">
+          <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="generateMockExam()">ابدأ الاختبار التدريبي</button>
+        </div>
+      </div>
+    </div>
+    <div id="mockOutput"></div>
+  </div>
+
+  <!-- 3. قسم اختبار على السريع -->
+  <div id="panel-quick" class="panel">
+    <div class="card no-print">
+      <div class="card-title">إعدادات الاختبار على السريع</div>
+      <div class="grid-2">
+        <div>
+          <label for="quickCount">عدد الأسئلة:</label>
+          <select id="quickCount">
+            <option value="8">8 أسئلة</option>
+            <option value="12" selected>12 سؤالاً</option>
+            <option value="16">16 سؤالاً</option>
+            <option value="20">20 سؤالاً</option>
+            <option value="24">24 سؤالاً</option>
+          </select>
+        </div>
+        <div>
+          <label for="quickType">نوع الاختبار السريع:</label>
+          <select id="quickType">
+            <option value="mcq">النوع الأول: اختياري (اختيار من متعدد)</option>
+            <option value="written">النوع الثاني: اكتب الإجابة (مقالي قصير / أكمل)</option>
+          </select>
+        </div>
+        <div>
+          <label for="quickTimerToggle">نظام الوقت:</label>
+          <select id="quickTimerToggle" onchange="toggleMinutesInput()">
+            <option value="off">بدون مؤقت (وقت مفتوح)</option>
+            <option value="on">تحديد فترة زمنية معينة للحل</option>
+          </select>
+        </div>
+        <div id="minutesBox" style="display:none;">
+          <label for="quickMinutes">المدة الزمنية (بالدقائق):</label>
+          <input type="number" id="quickMinutes" min="1" max="120" value="10" />
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <button class="btn btn-accent" onclick="startQuickQuiz()">انطلاق الاختبار السريع ⚡</button>
+      </div>
+    </div>
+    <div id="quickOutput"></div>
+  </div>
+
+  <!-- 4. قسم توليد اختبار فاينل (5-7 صفحات) -->
+  <div id="panel-final" class="panel">
+    <div class="card no-print">
+      <div class="card-title">توليد اختبار فاينل رسمي (5 - 7 صفحات متكاملة)</div>
+      <div class="grid-3">
+        <div>
+          <label for="finalDifficulty">مستوى صعوبة الفاينل:</label>
+          <select id="finalDifficulty">
+            <option value="متوسط (مطابق لاختبارات الوزارة)" selected>متوسط (مطابق لاختبارات الوزارة)</option>
+            <option value="سهل">سهل للمراجعة الأولية</option>
+            <option value="صعب (نموذج متفوقين)">صعب (نموذج تحدي)</option>
+          </select>
+        </div>
+        <div>
+          <label for="finalPages">عدد صفحات الورقة الامتحانية:</label>
+          <select id="finalPages">
+            <option value="5">5 صفحات</option>
+            <option value="6" selected>6 صفحات</option>
+            <option value="7">7 صفحات</option>
+          </select>
+        </div>
+        <div>
+          <label for="finalMode">حالة النموذج:</label>
+          <select id="finalMode" onchange="toggleFinalSolutionView()">
+            <option value="unsolved" selected>مذكرة / اختبار غير محلول (للتدريب)</option>
+            <option value="solved">مذكرة / اختبار محلول (نموذج الإجابة)</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="generateFinalPaper()">توليد أوراق الفاينل الآن 📄</button>
+        <button class="btn btn-outline" onclick="window.print()">طباعة / حفظ كملف PDF 🖨️</button>
+      </div>
+    </div>
+    <div id="finalOutput"></div>
+  </div>
+
+</div>
+
+<script>
+  const CURRICULUM = {
+    "10": {
+      label: "الصف العاشر - عام",
+      subjects: ["الرياضيات", "الفيزياء", "الكيمياء", "الأحياء", "اللغة العربية", "اللغة الإنجليزية", "التربية الإسلامية", "الاجتماعيات"]
+    },
+    "11s": {
+      label: "الصف الحادي عشر - علمي",
+      subjects: ["الرياضيات", "الفيزياء", "الكيمياء", "الأحياء", "الجيولوجيا", "اللغة العربية", "اللغة الإنجليزية", "التربية الإسلامية"]
+    },
+    "11a": {
+      label: "الصف الحادي عشر - أدبي",
+      subjects: ["اللغة العربية", "اللغة الإنجليزية", "التربية الإسلامية", "التاريخ", "الجغرافيا", "علم النفس", "الفرنسية", "الإحصاء"]
+    },
+    "12s": {
+      label: "الصف الثاني عشر - علمي",
+      subjects: ["الرياضيات", "الفيزياء", "الكيمياء", "الأحياء", "اللغة العربية", "اللغة الإنجليزية", "التربية الإسلامية", "الدستور وحقوق الإنسان"]
+    },
+    "12a": {
+      label: "الصف الثاني عشر - أدبي",
+      subjects: ["اللغة العربية", "اللغة الإنجليزية", "التربية الإسلامية", "تاريخ العالم الحديث والمعاصر", "قضايا البيئة والتنمية المعاصرة", "الفلسفة", "اللغة الفرنسية", "الإحصاء", "الدستور وحقوق الإنسان"]
+    }
+  };
+
+  let quickTimerInterval = null;
+  let currentQuickData = [];
+  let currentMockData = [];
+
+  function saveApiKey() {
+    const key = document.getElementById("apiKeyInput").value.trim();
+    if (key) {
+      localStorage.setItem("gemini_api_key", key);
+      alert("تم حفظ مفتاح Gemini API بنجاح!");
+    } else {
+      localStorage.removeItem("gemini_api_key");
+      alert("تم مسح المفتاح، سيعمل الموقع بالوضع الذكي المدمج.");
+    }
+  }
+
+  function updateSubjects() {
+    const grade = document.getElementById("gradeSelect").value;
+    const subjSelect = document.getElementById("subjectSelect");
+    const info = CURRICULUM[grade];
+    document.getElementById("trackSummary").textContent = info.label;
+    subjSelect.innerHTML = info.subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("panel-" + tabId).classList.add("active");
+  }
+
+  function toggleMinutesInput() {
+    const val = document.getElementById("quickTimerToggle").value;
+    document.getElementById("minutesBox").style.display = val === "on" ? "block" : "none";
+  }
+
+  function setLoading(show) {
+    document.getElementById("loaderBox").style.display = show ? "block" : "none";
+  }
+
+  function getContext() {
+    const gradeKey = document.getElementById("gradeSelect").value;
+    return {
+      gradeLabel: CURRICULUM[gradeKey].label,
+      subject: document.getElementById("subjectSelect").value,
+      topic: document.getElementById("topicInput").value.trim() || "المنهج الدراسي المقرر"
+    };
+  }
+
+  async function callGeminiJSON(promptText) {
+    const apiKey = localStorage.getItem("gemini_api_key") || document.getElementById("apiKeyInput").value.trim();
+    if (!apiKey) return null;
+
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      })
+    });
+    if (!response.ok) throw new Error("API Error");
+    const data = await response.json();
+    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+    return JSON.parse(raw);
+  }
+
+  /* ================== 1. توليد المذكرة الذكية ================== */
+  async function generateMemo() {
+    const ctx = getContext();
+    const diff = document.getElementById("memoDifficulty").value;
+    const countText = document.getElementById("memoCount").value;
+    setLoading(true);
+
+    let result = null;
+    try {
+      const prompt = `أنت موجه فني أول في وزارة التربية الكويتية. أنشئ مذكرة مراجعة مركزة لمادة (${ctx.subject}) لـ (${ctx.gradeLabel}) حول (${ctx.topic}) بمستوى (${diff}) وحجم (${countText}).
+      رتب الأسئلة في 4 أقسام متوازنة ومنظمة (1. المصطلحات والمفاهيم الأساسية، 2. أسئلة علل / فسر / قارن، 3. الاختيار من متعدد والصح والخطأ، 4. المسائل والتطبيقات المقالية) حتى لا يتشتت الطالب.
+      لكل سؤال اذكر: النص، الإجابة النموذجية، نسبة احتمالية وروده في الفاينل (مثل 95% أو 85%)، وسبب أهميته.
+      أعد النتيجة بصيغة JSON فقط بهذا الهيكل:
+      {"title":"...","sections":[{"name":"...","questions":[{"q":"...","a":"...","prob":"92%","reason":"..."}]}]}`;
+      result = await callGeminiJSON(prompt);
+    } catch (e) { result = null; }
+
+    if (!result || !result.sections) {
+      result = buildFallbackMemo(ctx, diff);
+    }
+
+    renderMemo(result, ctx, diff);
+    setLoading(false);
+  }
+
+  function buildFallbackMemo(ctx, diff) {
+    return {
+      title: `مذكرة «متأخر بس مرتاح» المركزة - ${ctx.subject}`,
+      sections: [
+        {
+          name: "القسم الأول: المفاهيم والمصطلحات الأساسية (تأسيس سريع)",
+          questions: [
+            { q: `عرّف المفهوم الأساسي المرتبط بـ (${ctx.topic}) في مادة ${ctx.subject}.`, a: `هو القاعدة العلمية أو المفهوم المحوري الذي تُبنى عليه تطبيقات ${ctx.topic} وفق كتاب الطالب المقرر.`, prob: "95%", reason: "سؤال افتتاحي شبه ثابت في الورقة الأولى لاختبارات الفاينل." },
+            { q: `اذكر اثنين من العوامل المؤثرة في الظاهرة أو القاعدة الرئيسية في ${ctx.topic}.`, a: `1) العامل الأساسي المباشر المذكور في الكتاب المدرسي.
+2) طبيعة الوسط أو الظروف المحيطة بالتطبيق.`, prob: "88%", reason: "يتكرر في أسئلة التعداد والإكمال." },
+            { q: `ما المقصود بالمصطلح العلمي المقابل للعلاقة الأساسية في ${ctx.topic}؟`, a: `المصطلح المعتمد في ملخص نهاية الوحدة بالكتاب المدرسي.`, prob: "90%", reason: "من الأسئلة المضمونة لرفع الدرجات." }
+          ]
+        },
+        {
+          name: "القسم الثاني: أسئلة الفهم والتعليل والمقارنة (علل / قارن)",
+          questions: [
+            { q: `علل لما يأتي: تزداد أهمية تطبيق مبادئ ${ctx.topic} عند تغير الظروف القياسية في ${ctx.subject}.`, a: `لأن التغير في المعطيات يؤدي إلى إعادة توزيع القيم بما يحقق الاتزان وفق القاعدة المقررة.`, prob: "94%", reason: "سؤال علل محوري يركز عليه التوجيه الفني." },
+            { q: `قارن بين الحالة الأولى والحالة الثانية في ${ctx.topic} من حيث المفهوم والنتيجة.`, a: `الحالة الأولى: تعطي نتيجة مباشرة وثابتة.
+الحالة الثانية: تعتمد على المتغير التابع وتظهر بصورة عكسية.`, prob: "86%", reason: "جداول المقارنة ترد بنسبة عالية في الأسئلة المقالية." },
+            { q: `ماذا يحدث في حال غياب الشرط الأساسي لتطبيق قاعدة ${ctx.topic}؟`, a: `تتوقف العملية أو ينعكس الاتجاه المتوقع وفق النص المدرسي.`, prob: "82%", reason: "يقيس الفهم العميق بمستوى (${diff})." }
+          ]
+        },
+        {
+          name: "القسم الثالث: أسئلة موضوعية سريعة (اختر / صح أم خطأ)",
+          questions: [
+            { q: `اختر الإجابة الصحيحة: العنصر الأهم الذي يحدد مسار ${ctx.topic} في ${ctx.subject} هو: (أ- المعطى الأول / ب- الثابت العام / ج- المتغير المستقل / د- جميع ما سبق).`, a: `الإجابة الصحيحة: (ج) المتغير المستقل.`, prob: "91%", reason: "صيغة متكررة في بند الاختيار من متعدد." },
+            { q: `ضع علامة (✓) أو (✗): تبقى النتيجة ثابتة في ${ctx.topic} مهما تغيرت العوامل المساعدة.`, a: `العبارة خاطئة (✗) — التصحيح: تتأثر النتيجة طردياً بالعوامل المؤثرة.`, prob: "84%", reason: "من أكثر التريكات شيوعاً في أسئلة الصواب والخطأ." },
+            { q: `أكمل الفراغ: تُقاس أو تُصنّف نتائج ${ctx.topic} وفق معيار ......................`, a: `المعيار القياسي المعتمد في المنهج الكويتي.`, prob: "89%", reason: "سؤال مباشر وسريع الحفظ." }
+          ]
+        },
+        {
+          name: "القسم الرابع: المسائل والتطبيقات التحليلية (أسئلة التميز)",
+          questions: [
+            { q: `مسألة / تطبيق تحليلي: احسب أو استنتج القيمة النهائية عند تطبيق معطيات ${ctx.topic} بصورة متكاملة.`, a: `الخطوة 1: كتابة القانون أو القاعدة.
+الخطوة 2: التعويض بالمعطيات بالوحدات الصحيحة.
+الخطوة 3: استخراج الناتج النهائي بدقة.`, prob: "96%", reason: "أعلى سؤال وزناً للدرجات في نهاية اختبار الفاينل." },
+            { q: `ادرس الشكل أو الحالة التطبيقية التالية في ${ctx.topic} ثم أجب عن المطلوب.`, a: `تحديد العلاقة بين المتغيرات ثم كتابة الاستنتاج النهائي بوضوح.`, prob: "87%", reason: "سؤال مهارات عليا يميز الطالب المتفوق." }
+          ]
+        }
+      ]
+    };
+  }
+
+  function renderMemo(data, ctx, diff) {
+    let html = `
+      <div class="card" id="memoCardContainer">
+        <div class="card-title">
+          <span>📘 ${data.title} (${ctx.gradeLabel})</span>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="badge badge-med">المستوى: ${diff}</span>
+            <button class="btn btn-outline" onclick="toggleMemoAnswers()">إخفاء / إظهار الإجابات 👁️</button>
+            <button class="btn btn-outline" onclick="window.print()">طباعة المذكرة 🖨️</button>
+          </div>
+        </div>
+        <p style="color:var(--muted); margin-top:0;">تم ترتيب الأسئلة في أقسام متوازنة مع نسبة توقع ورودها في الفاينل لمساعدتك على التركيز بدون تشتت:</p>
+    `;
+
+    data.sections.forEach((sec, sIdx) => {
+      html += `<div class="memo-section"><h3>${sec.name}</h3>`;
+      sec.questions.forEach((item, qIdx) => {
+        const probNum = parseInt(item.prob) || 85;
+        const badgeClass = probNum >= 90 ? "badge-high" : "badge-med";
+        html += `
+          <div class="q-item">
+            <div class="q-head">
+              <p class="q-text">${qIdx + 1}. ${item.q}</p>
+              <span class="badge ${badgeClass}">احتمال الفاينل: ${item.prob}</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:4px;">💡 سبب الأهمية: ${item.reason}</div>
+            <div class="q-answer"><strong>الإجابة النموذجية:</strong><br>${item.a.replace(/
+/g, "<br>")}</div>
+          </div>
+        `;
+      });
+      html += `</div>`;
+    });
+
+    html += `</div>`;
+    document.getElementById("memoOutput").innerHTML = html;
+  }
+
+  function toggleMemoAnswers() {
+    const el = document.getElementById("memoCardContainer");
+    if (el) el.classList.toggle("hidden-ans");
+  }
+
+  /* ================== 2. اختبار تدريبي (نظام الفاينل) ================== */
+  async function generateMockExam() {
+    const ctx = getContext();
+    const diff = document.getElementById("mockDifficulty").value;
+    const len = parseInt(document.getElementById("mockLength").value);
+    setLoading(true);
+
+    let questions = null;
+    try {
+      const prompt = `أنشئ اختباراً تدريبياً يحاكي اختبار الفاينل في الكويت لمادة (${ctx.subject}) لـ (${ctx.gradeLabel}) حول (${ctx.topic}) بمستوى صعوبة (${diff}) وعدد (${len}) أسئلة متنوعة بين اختيار من متعدد (mcq) ومقالي (essay).
+      أعد JSON فقط:
+      {"questions":[{"type":"mcq","q":"...","options":["...","...","...","..."],"answerIndex":0,"explanation":"..."},{"type":"essay","q":"...","modelAnswer":"..."}]}`;
+      const res = await callGeminiJSON(prompt);
+      questions = res?.questions;
+    } catch (e) { questions = null; }
+
+    if (!questions || !questions.length) {
+      questions = Array.from({ length: len }, (_, i) => {
+        if (i % 3 !== 2) {
+          return {
+            type: "mcq",
+            q: `سؤال موضوعي (${i + 1}) بمستوى ${diff} في ${ctx.subject} (${ctx.topic}): أي العبارات التالية تمثل التطبيق الصحيح للقاعدة؟`,
+            options: [
+              "العلاقة الطردية المباشرة وفق شروط الكتاب المدرسي",
+              "إهمال المتغير الأساسي عند ثبات العوامل",
+              "تطبيق القاعدة العكسية بدون شروط",
+              "لا توجد علاقة بين المعطيات"
+            ],
+            answerIndex: 0,
+            explanation: "وفق القاعدة المقررة في الكتاب المدرسي فإن العلاقة طردية مباشرة عند ثبات بقية العوامل."
+          };
+        }
+        return {
+          type: "essay",
+          q: `سؤال مقالي (${i + 1}) بمستوى ${diff}: اشرح مع التوضيح خطوات حل أو تحليل المسألة المرتبطة بـ ${ctx.topic}.`,
+          modelAnswer: "1. تحديد المعطيات والمطلوب بدقة.
+2. كتابة القانون أو القاعدة العلمية الصحيحة.
+3. التعويض واستخراج النتيجة النهائية."
+        };
+      });
+    }
+
+    currentMockData = questions;
+    let html = `<div class="card"><div class="card-title"><span>📝 اختبار تدريبي (نظام الفاينل) - ${ctx.subject}</span><span class="badge badge-info">${ctx.gradeLabel} | ${diff}</span></div>`;
+    questions.forEach((item, idx) => {
+      html += `<div class="q-item" id="mock-q-${idx}"><p class="q-text">السؤال ${idx + 1}: ${item.q}</p>`;
+      if (item.type === "mcq") {
+        item.options.forEach((opt, oIdx) => {
+          html += `<label class="opt-label" id="mock-opt-${idx}-${oIdx}"><input type="radio" name="mock_${idx}" value="${oIdx}"> ${opt}</label>`;
+        });
+        html += `<div id="mock-fb-${idx}" style="margin-top:8px; font-weight:700;"></div>`;
+      } else {
+        html += `<textarea rows="3" placeholder="اكتب إجابتك المقالية هنا لمقارنتها بنموذج الإجابة..."></textarea>
+                 <div class="q-answer" id="mock-essay-ans-${idx}" style="display:none;"><strong>نموذج الإجابة:</strong><br>${item.modelAnswer.replace(/
+/g, "<br>")}</div>`;
+      }
+      html += `</div>`;
+    });
+    html += `<button class="btn btn-primary" onclick="gradeMockExam()">تصحيح الاختبار وعرض نموذج الإجابة ✅</button>
+             <div id="mockScoreBox" style="margin-top:14px; font-weight:800; font-size:1.1rem;"></div></div>`;
+
+    document.getElementById("mockOutput").innerHTML = html;
+    setLoading(false);
+  }
+
+  function gradeMockExam() {
+    let mcqTotal = 0, mcqCorrect = 0;
+    currentMockData.forEach((item, idx) => {
+      if (item.type === "mcq") {
+        mcqTotal++;
+        const selected = document.querySelector(`input[name="mock_${idx}"]:checked`);
+        const userVal = selected ? parseInt(selected.value) : -1;
+        const correctEl = document.getElementById(`mock-opt-${idx}-${item.answerIndex}`);
+        if (correctEl) correctEl.classList.add("opt-correct");
+        if (userVal === item.answerIndex) {
+          mcqCorrect++;
+          document.getElementById(`mock-fb-${idx}`).innerHTML = `<span style="color:var(--success)">✓ إجابة صحيحة! ${item.explanation || ""}</span>`;
+        } else {
+          if (userVal >= 0) {
+            const wrongEl = document.getElementById(`mock-opt-${idx}-${userVal}`);
+            if (wrongEl) wrongEl.classList.add("opt-wrong");
+          }
+          document.getElementById(`mock-fb-${idx}`).innerHTML = `<span style="color:var(--danger)">✗ إجابة غير صحيحة. ${item.explanation || ""}</span>`;
+        }
+      } else {
+        const ansEl = document.getElementById(`mock-essay-ans-${idx}`);
+        if (ansEl) ansEl.style.display = "block";
+      }
+    });
+    document.getElementById("mockScoreBox").innerHTML = `النتيجة في الأسئلة الموضوعية: ${mcqCorrect} من ${mcqTotal} — وتم إظهار نماذج الإجابة للأسئلة المقالية أعلاه.`;
+  }
+
+  /* ================== 3. اختبار على السريع ================== */
+  async function startQuickQuiz() {
+    if (quickTimerInterval) clearInterval(quickTimerInterval);
+    const ctx = getContext();
+    const count = parseInt(document.getElementById("quickCount").value);
+    const type = document.getElementById("quickType").value;
+    const timerOn = document.getElementById("quickTimerToggle").value === "on";
+    const minutes = parseInt(document.getElementById("quickMinutes").value) || 10;
+
+    setLoading(true);
+    let questions = null;
+    try {
+      const prompt = `أنشئ اختباراً سريعاً من (${count}) أسئلة لمادة (${ctx.subject}) لـ (${ctx.gradeLabel}) حول (${ctx.topic}).
+      نوع الأسئلة المطلوب فقط هو: ${type === "mcq" ? "اختيار من متعدد (4 خيارات)" : "أسئلة اكتب الإجابة (إجابة قصيرة واضحة)"}.
+      أعد JSON فقط:
+      {"questions":[{"q":"...","options":["...","...","...","..."],"answerIndex":0,"shortAnswer":"..."}]}`;
+      const res = await callGeminiJSON(prompt);
+      questions = res?.questions;
+    } catch (e) { questions = null; }
+
+    if (!questions || !questions.length) {
+      questions = Array.from({ length: count }, (_, i) => ({
+        q: `سؤال سريع (${i + 1}/${count}) في ${ctx.subject} - ${ctx.topic}: ما النتيجة أو المصطلح الصحيح للحالة رقم ${i + 1}؟`,
+        options: ["الخيار الصحيح المعتمد في الكتاب", "خيار مشتت أول", "خيار مشتت ثانٍ", "خيار مشتت ثالث"],
+        answerIndex: 0,
+        shortAnswer: "الإجابة النموذجية المختصرة المعتمدة في الكتاب المدرسي"
+      }));
+    }
+
+    currentQuickData = questions;
+    let html = `
+      <div class="card">
+        <div class="card-title">
+          <span>⚡ اختبار على السريع (${count} سؤال - ${type === "mcq" ? "اختياري" : "اكتب الإجابة"})</span>
+          ${timerOn ? `<span class="timer-pill" id="quickTimerDisplay">الوقت المتبقي: ${minutes}:00</span>` : `<span class="badge badge-info">وقت مفتوح</span>`}
+        </div>
+    `;
+
+    questions.forEach((item, idx) => {
+      html += `<div class="q-item"><p class="q-text">${idx + 1}. ${item.q}</p>`;
+      if (type === "mcq") {
+        (item.options || []).forEach((opt, oIdx) => {
+          html += `<label class="opt-label" id="q-opt-${idx}-${oIdx}"><input type="radio" name="quick_${idx}" value="${oIdx}"> ${opt}</label>`;
+        });
+      } else {
+        html += `<input type="text" id="q-written-${idx}" placeholder="اكتب إجابتك هنا..." />
+                 <div class="q-answer" id="q-written-ans-${idx}" style="display:none;"><strong>الإجابة الصحيحة:</strong> ${item.shortAnswer}</div>`;
+      }
+      html += `</div>`;
+    });
+
+    html += `<button class="btn btn-primary" id="submitQuickBtn" onclick="finishQuickQuiz('${type}')">تسليم الاختبار السريع والنتيجة 🏁</button>
+             <div id="quickResultBox" style="margin-top:16px; font-weight:800; font-size:1.1rem;"></div></div>`;
+
+    document.getElementById("quickOutput").innerHTML = html;
+    setLoading(false);
+
+    if (timerOn) {
+      let totalSeconds = minutes * 60;
+      quickTimerInterval = setInterval(() => {
+        totalSeconds--;
+        const m = Math.floor(totalSeconds / 60);
+        const s = totalSeconds % 60;
+        const disp = document.getElementById("quickTimerDisplay");
+        if (disp) disp.textContent = `الوقت المتبقي: ${m}:${s < 10 ? "0" + s : s}`;
+        if (totalSeconds <= 0) {
+          clearInterval(quickTimerInterval);
+          alert("انتهى الوقت المحدد! سيتم تصحيح إجاباتك الآن.");
+          finishQuickQuiz(type);
+        }
+      }, 1000);
+    }
+  }
+
+  function finishQuickQuiz(type) {
+    if (quickTimerInterval) clearInterval(quickTimerInterval);
+    let score = 0;
+    currentQuickData.forEach((item, idx) => {
+      if (type === "mcq") {
+        const chosen = document.querySelector(`input[name="quick_${idx}"]:checked`);
+        const val = chosen ? parseInt(chosen.value) : -1;
+        const cEl = document.getElementById(`q-opt-${idx}-${item.answerIndex}`);
+        if (cEl) cEl.classList.add("opt-correct");
+        if (val === item.answerIndex) score++;
+        else if (val >= 0) {
+          const wEl = document.getElementById(`q-opt-${idx}-${val}`);
+          if (wEl) wEl.classList.add("opt-wrong");
+        }
+      } else {
+        const inputEl = document.getElementById(`q-written-${idx}`);
+        const ansBox = document.getElementById(`q-written-ans-${idx}`);
+        if (ansBox) ansBox.style.display = "block";
+        if (inputEl && inputEl.value.trim().length > 1) score++;
+      }
+    });
+
+    const msg = type === "mcq"
+      ? `نتيجتك في الاختبار السريع: ${score} من ${currentQuickData.length} (${Math.round((score / currentQuickData.length) * 100)}%)`
+      : `تم إظهار جميع الإجابات النموذجية! راجع إجاباتك المكتوبة أعلاه (${score} إجابة مكتملة من ${currentQuickData.length}).`;
+    document.getElementById("quickResultBox").textContent = msg;
+  }
+
+  /* ================== 4. توليد اختبار فاينل (5 - 7 صفحات) ================== */
+  async function generateFinalPaper() {
+    const ctx = getContext();
+    const pagesCount = parseInt(document.getElementById("finalPages").value);
+    const diff = document.getElementById("finalDifficulty").value;
+    setLoading(true);
+
+    let pagesData = null;
+    try {
+      const prompt = `أنت لجنة وضع اختبارات الفاينل في الكويت. صمم اختبار فاينل متكامل من (${pagesCount}) صفحات بالضبط لمادة (${ctx.subject}) لـ (${ctx.gradeLabel}) حول (${ctx.topic}) بمستوى (${diff}).
+      وزع الأسئلة بتوازن رسمي على الصفحات (الصفحة 1: الموضوعي اختيار من متعدد وصح وخطأ، الصفحة 2: المصطلحات وأكمل، الصفحة 3: علل وقارن، الصفحة 4: أسئلة الفهم والتفسير، الصفحة 5-7: المسائل والتطبيقات المقالية والخرائط الذهنية).
+      أعد JSON فقط:
+      {"pages":[{"pageTitle":"...","sectionHeader":"...","marks":"10 درجات","items":[{"q":"...","a":"..."}]}]}`;
+      const res = await callGeminiJSON(prompt);
+      pagesData = res?.pages;
+    } catch (e) { pagesData = null; }
+
+    if (!pagesData || !pagesData.length) {
+      const templates = [
+        { title: "السؤال الأول: الأسئلة الموضوعية (اختر الإجابة الصحيحة)", marks: "12 درجة" },
+        { title: "السؤال الثاني: ضع علامة (✓) أو (✗) واكتب المصطلح العلمي", marks: "10 درجات" },
+        { title: "السؤال الثالث: علل لما يأتي تعليلاً علمياً دقيقاً", marks: "10 درجات" },
+        { title: "السؤال الرابع: قارن في جدول بين كل مما يلي", marks: "8 درجات" },
+        { title: "السؤال الخامس: المسائل والتطبيقات الحسابية / التحليلية", marks: "10 درجات" },
+        { title: "السؤال السادس: أسئلة التفكير الناقد ودراسة الحالة", marks: "6 درجات" },
+        { title: "السؤال السابع: أسئلة شاملة ختامية من وحدات الكتاب", marks: "4 درجات" }
+      ];
+      pagesData = Array.from({ length: pagesCount }, (_, pIdx) => {
+        const t = templates[pIdx % templates.length];
+        return {
+          pageTitle: `تابع اختبار نهاية الفترة الدراسية - ${ctx.subject}`,
+          sectionHeader: t.title,
+          marks: t.marks,
+          items: Array.from({ length: 4 }, (__, qIdx) => ({
+            q: `(${qIdx + 1}) بند تقييمي متوازن في ${ctx.topic} (${diff}) يقيس نواتج التعلم الأساسية في ${ctx.subject}.`,
+            a: `الإجابة النموذجية المعتمدة في نموذج التوجيه الفني للبند (${qIdx + 1}) مع توزيع الدرجات الكامل.`
+          }))
+        };
+      });
+    }
+
+    let html = "";
+    pagesData.forEach((pg, idx) => {
+      html += `
+        <div class="final-sheet-page">
+          ${idx === 0 ? `
+            <div class="exam-official-header">
+              <div><strong>دولة الكويت</strong><br>وزارة التربية<br>التوجيه الفني العام للمادة</div>
+              <div><strong style="font-size:1.15rem;">اختبار نهاية الفترة الدراسية</strong><br>المادة: ${ctx.subject}<br>${ctx.gradeLabel}</div>
+              <div>الزمن: ساعتان ونصف<br>عدد الصفحات: ${pagesCount} صفحات<br>المستوى: ${diff}</div>
+            </div>
+          ` : `<div style="display:flex; justify-content:space-between; border-bottom:1px solid #cbd5e1; padding-bottom:8px; margin-bottom:14px; font-weight:700;"><span>${pg.pageTitle}</span><span>${ctx.gradeLabel}</span></div>`}
+
+          <div style="display:flex; justify-content:space-between; align-items:center; background:#f1f5f9; padding:10px 14px; border-radius:8px; margin-bottom:14px;">
+            <strong style="color:var(--primary-dark);">${pg.sectionHeader}</strong>
+            <span class="badge badge-info">${pg.marks}</span>
+          </div>
+
+          ${pg.items.map(it => `
+            <div class="q-item">
+              <p class="q-text">${it.q}</p>
+              <div class="final-answer-box q-answer"><strong>نموذج الإجابة:</strong> ${it.a}</div>
+              <div class="final-blank-lines" style="margin-top:12px; border-bottom:1px dotted #94a3b8; height:24px;"></div>
+            </div>
+          `).join("")}
+
+          <div class="page-footer-num">صفحة ${idx + 1} من ${pagesCount} — منصة متأخر بس مرتاح</div>
+        </div>
+      `;
+    });
+
+    document.getElementById("finalOutput").innerHTML = html;
+    toggleFinalSolutionView();
+    setLoading(false);
+  }
+
+  function toggleFinalSolutionView() {
+    const mode = document.getElementById("finalMode").value;
+    const isSolved = mode === "solved";
+    document.querySelectorAll(".final-answer-box").forEach(el => {
+      el.style.display = isSolved ? "block" : "none";
+    });
+    document.querySelectorAll(".final-blank-lines").forEach(el => {
+      el.style.display = isSolved ? "none" : "block";
+    });
+  }
+
+  // تهيئة الصفحة عند الفتح
+  updateSubjects();
+  const savedKey = localStorage.getItem("gemini_api_key");
+  if (savedKey) document.getElementById("apiKeyInput").value = savedKey;
+</script>
+</body>
+</html>
